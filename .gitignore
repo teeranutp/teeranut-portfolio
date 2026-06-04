@@ -1,0 +1,10 @@
+# Project files
+transactions.csv
+collateral_summary.csv
+position_closing.csv
+cities.txt
+*.db
+*.jpg
+*.pdf
+api-101/
+gemini-bc-projects/
