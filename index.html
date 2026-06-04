@@ -15,12 +15,24 @@
             --text-dim: #8b949e;
             --accent: #58a6ff;
             --border: #30363d;
+            --heading-color: #ffffff;
+        }
+
+        [data-theme="light"] {
+            --bg-color: #ffffff;
+            --card-bg: #f6f8fa;
+            --text-main: #24292f;
+            --text-dim: #57606a;
+            --accent: #0969da;
+            --border: #d0d7de;
+            --heading-color: #1b1f24;
         }
 
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
+            transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
         }
 
         body {
@@ -29,6 +41,33 @@
             font-family: 'JetBrains Mono', monospace;
             line-height: 1.6;
             padding: 0 1rem;
+        }
+
+        /* Theme Toggle Switch */
+        .theme-toggle {
+            position: fixed;
+            top: 1.5rem;
+            right: 1.5rem;
+            z-index: 1000;
+        }
+
+        #theme-btn {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            padding: 0.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        #theme-btn:hover {
+            border-color: var(--accent);
         }
 
         .container {
@@ -43,7 +82,7 @@
         h1 {
             font-size: 2.5rem;
             font-weight: 700;
-            color: #fff;
+            color: var(--heading-color);
             margin-bottom: 0.5rem;
         }
 
@@ -62,7 +101,7 @@
             margin-bottom: 1.5rem;
             border-bottom: 1px solid var(--border);
             padding-bottom: 0.5rem;
-            color: #f0f6fc;
+            color: var(--heading-color);
         }
 
         .project-card {
@@ -70,7 +109,7 @@
             border: 1px solid var(--border);
             border-radius: 8px;
             padding: 2rem;
-            transition: transform 0.2s ease, border-color 0.2s ease;
+            transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.3s ease;
         }
 
         .project-card:hover {
@@ -96,7 +135,7 @@
         }
 
         .tag {
-            background: #21262d;
+            background: var(--bg-color);
             border: 1px solid var(--border);
             padding: 0.2rem 0.6rem;
             border-radius: 4px;
@@ -130,10 +169,18 @@
         @media (max-width: 600px) {
             h1 { font-size: 2rem; }
             .container { margin: 2rem auto; }
+            .theme-toggle { top: 1rem; right: 1rem; }
         }
     </style>
 </head>
 <body>
+
+    <div class="theme-toggle">
+        <button id="theme-btn" aria-label="Toggle theme">
+            <span id="theme-icon">🌙</span>
+            <span id="theme-text">Dark</span>
+        </button>
+    </div>
 
     <div class="container">
         <header>
@@ -173,5 +220,34 @@
         </footer>
     </div>
 
+    <script>
+        const themeBtn = document.getElementById('theme-btn');
+        const themeIcon = document.getElementById('theme-icon');
+        const themeText = document.getElementById('theme-text');
+        const html = document.documentElement;
+
+        // Check for saved theme
+        const savedTheme = localStorage.getItem('theme') || 'dark';
+        setTheme(savedTheme);
+
+        themeBtn.addEventListener('click', () => {
+            const currentTheme = html.getAttribute('data-theme');
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+            setTheme(newTheme);
+        });
+
+        function setTheme(theme) {
+            if (theme === 'light') {
+                html.setAttribute('data-theme', 'light');
+                themeIcon.textContent = '☀️';
+                themeText.textContent = 'Light';
+            } else {
+                html.removeAttribute('data-theme');
+                themeIcon.textContent = '🌙';
+                themeText.textContent = 'Dark';
+            }
+            localStorage.setItem('theme', theme);
+        }
+    </script>
 </body>
 </html>
